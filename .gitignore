@@ -1,0 +1,4 @@
+.s3cfg
+data/raw
+data/reference
+out/incidents/

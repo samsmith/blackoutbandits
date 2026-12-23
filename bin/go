@@ -1,0 +1,19 @@
+#!/bin/sh
+
+cd ~/work/blackoutbandits
+./bin/blackout-bandits.pl
+
+cp -R out/* /data/vhost/blackoutbandits/docs/
+
+#s3cmd -c .s3cfg --recursive -M put out/ s3://blackoutbandits/
+s3cmd -c .s3cfg --recursive -M put out/*.* s3://blackoutbandits/
+
+#YEAR=$(date +%Y); for y in $YEAR $([ "$(date +%m)" = 01 ] && echo $((YEAR - 1))); do
+#	s3cmd -c .s3cfg --recursive -M put out/incidents/$y/ s3://blackoutbandits/incidents/$y/ ; done
+
+
+for o in 1 0; do
+	YM=$(date -v1d -v-${o}m +%Y-%m); 
+	Y=${YM%-*};
+	s3cmd -c .s3cfg --recursive -M put out/incidents/$Y/$YM* s3://blackoutbandits/incidents/$Y/;
+done;
