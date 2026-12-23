@@ -128,6 +128,9 @@
   .yearpick select option { color: #111; }
   .yearpick.active { background: var(--accent); border-color: var(--accent); color: #111; }
   .yearpick.active button, .yearpick.active select { color: #111; }
+  .lb-spark { margin: -8px 0 20px; }
+  .lb-spark svg { display: block; width: 100%; height: 56px; }
+  .lb-spark .spark-axis { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: 13px; color: var(--muted); }
   .table-box { overflow-x: auto; background: var(--ink); border-radius: 12px; }
   table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 16px; }
   th { text-align: left; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; padding: 16px 20px; font-weight: 600; }
@@ -316,6 +319,10 @@
         <h2 class="section display">Bandit leaderboard</h2>
         <div class="tabs" role="group" aria-label="Time period" id="tabs"></div>
       </div>
+      <div class="lb-spark" id="lb-spark" hidden>
+        <svg viewBox="0 0 90 40" preserveAspectRatio="none" role="img" id="lb-spark-svg"></svg>
+        <div class="spark-axis"><span id="lb-spark-from"></span><span id="lb-spark-total"></span><span id="lb-spark-to"></span></div>
+      </div>
       <div class="table-box">
         <table>
           <caption class="muted" style="caption-side:bottom;text-align:left;padding:14px 20px;font-size:14px" id="lb-caption"></caption>
@@ -420,13 +427,37 @@
   }
 
   // ---------- pick the latest bandit ----------
-  function latestRef(b) {
+  // The hour-by-hour chart shows one UK day, so an episode that starts at 00:00
+  // or runs to midnight is cut off (it continues from or into another day).
+  function touchesMidnight(e) {
+    return [e.start, e.end].some(function (t) { var x = hm(t); return x === '00:00' || x === '24:00'; });
+  }
+
+  // Candidate examples: newest day first, then biggest extra cost, with any
+  // that touch midnight moved to the end.
+  function rankedRefs(b) {
     var pool = (b.recent_episodes || []).slice();
     if (!pool.length) (b.bandits || []).forEach(function (x) { pool = pool.concat(x.top_episodes || []); });
-    if (!pool.length) return null;
-    var newest = pool.reduce(function (m, e) { return e.date > m ? e.date : m; }, '');
-    return pool.filter(function (e) { return e.date === newest; })
-               .sort(function (a, c) { return c.excess_gbp - a.excess_gbp; })[0];
+    pool.sort(function (a, c) { return a.date === c.date ? c.excess_gbp - a.excess_gbp : (c.date > a.date ? 1 : -1); });
+    return pool.filter(function (e) { return !touchesMidnight(e); }).concat(pool.filter(touchesMidnight));
+  }
+
+  // The first candidate whose whole story fits in the day the chart shows: paid
+  // period clear of midnight, and the switch-off visible that day (not "earlier").
+  // Checks up to 15 candidates; falls back to the best-ranked one.
+  async function pickExample(refs) {
+    var files = {}, first = null;
+    for (var i = 0; i < refs.length && i < 15; i++) {
+      var ref = refs[i], inc;
+      try { inc = files[ref.file] || (files[ref.file] = await getJSON(ref.file)); } catch (e) { continue; }
+      var ep = (inc.episodes || []).find(function (e) { return e.id === ref.id; });
+      if (!ep) continue;
+      var pick = { ref: ref, inc: inc, ep: ep };
+      if (!first) first = pick;
+      var hasProfile = ep.profile && ep.profile.length;
+      if (!touchesMidnight(ep) && (!hasProfile || offTime(ep))) return pick;
+    }
+    return first;
   }
 
   // When did planned output fall away before the paid period?
@@ -436,6 +467,18 @@
       if (v != null && v >= running * 0.7) return i + 1 < periods.length ? (periods[i + 1].start || null) : null;
     }
     return null;
+  }
+
+  // When the unit (or, for portfolio episodes, its sister unit) switched off
+  // before the paid period, or null if that happened before the day began.
+  function offTime(ep) {
+    var prof = ep.profile || [];
+    var firstFlag = prof.findIndex(function (p) { return p.flagged; });
+    if (ep.type !== 'portfolio') return dropTime(prof, ep.running_mw, firstFlag);
+    var sib = ep.sibling_profile;
+    var sibPeriods = sib ? sib.periods.map(function (p, i) { return { scheduled_mw: p.scheduled_mw, start: prof[i] && prof[i].start }; }) : [];
+    var sibRunning = sibPeriods.slice(0, Math.max(firstFlag, 0)).reduce(function (m, p) { return Math.max(m, p.scheduled_mw || 0); }, 0);
+    return dropTime(sibPeriods, sibRunning, firstFlag);
   }
 
   // ---------- render ----------
@@ -449,9 +492,7 @@
     var sib0 = (ep.withdrawn_siblings && ep.withdrawn_siblings[0]) || null;
     var sibW = sib0 ? sib0.withdrawn_mw : 0;
     var sibName = sib ? sib.name : (sib0 ? sib0.name : 'another unit');
-    var sibPeriods = sib ? sib.periods.map(function (p, i) { return { scheduled_mw: p.scheduled_mw, start: prof[i] && prof[i].start }; }) : [];
-    var sibRunning = sibPeriods.slice(0, Math.max(firstFlag, 0)).reduce(function (m, p) { return Math.max(m, p.scheduled_mw || 0); }, 0);
-    var off = portfolio ? dropTime(sibPeriods, sibRunning, firstFlag) : dropTime(prof, ep.running_mw, firstFlag);
+    var off = offTime(ep);
     var offText = off ? ' at ' + hm(off) : '';
     var top = Math.round(ep.max_offer_price);
     var going = ratio ? ratio + ' times the going rate' : '£' + num(ep.avg_offer_price) + '/MWh';
@@ -552,6 +593,38 @@
     return 'Switched itself off, then paid to come back';
   }
 
+  // Daily extra cost over the recent window, shown only with the "Last 90 days" tab.
+  function renderSpark(days) {
+    if (!days || days.length < 2) return false;
+    var svg = $('lb-spark-svg'), ns = 'http://www.w3.org/2000/svg';
+    svg.textContent = '';
+    svg.setAttribute('viewBox', '0 0 ' + days.length + ' 40');
+    var max = days.reduce(function (m, d) { return Math.max(m, d.excess_gbp || 0); }, 0);
+    var total = 0, peak = null;
+    days.forEach(function (d, i) {
+      var v = d.excess_gbp || 0;
+      total += v;
+      if (v > 0 && (!peak || v > peak.excess_gbp)) peak = d;
+      var h = v > 0 && max > 0 ? Math.max(1.5, v / max * 40) : 0.6;
+      var r = document.createElementNS(ns, 'rect');
+      r.setAttribute('x', i + 0.15); r.setAttribute('width', 0.7);
+      r.setAttribute('y', 40 - h); r.setAttribute('height', h);
+      r.setAttribute('fill', v > 0 ? 'var(--accent)' : 'var(--off)');
+      var t = document.createElementNS(ns, 'title');
+      t.textContent = dt(d.date + 'T12:00:00Z', { day: 'numeric', month: 'short' }) + ': ' + (d.excess_gbp == null ? 'no data' : money(v));
+      r.appendChild(t);
+      svg.appendChild(r);
+    });
+    var first = days[0].date + 'T12:00:00Z', last = days[days.length - 1].date + 'T12:00:00Z';
+    setText('lb-spark-from', dt(first, { day: 'numeric', month: 'short' }));
+    setText('lb-spark-to', dt(last, { day: 'numeric', month: 'short' }));
+    setText('lb-spark-total', money(total) + ' extra in ' + days.length + ' days');
+    svg.setAttribute('aria-label', 'Extra cost each day from ' + dt(first, { day: 'numeric', month: 'long' }) + ' to ' +
+      dt(last, { day: 'numeric', month: 'long' }) + ': ' + money(total) + ' in total' +
+      (peak ? ', highest ' + money(peak.excess_gbp) + ' on ' + dt(peak.date + 'T12:00:00Z', { day: 'numeric', month: 'long' }) : '') + '.');
+    return true;
+  }
+
   function renderLeaderboard(b) {
     var years = '';
     if (b.coverage && b.coverage.from) {
@@ -565,9 +638,11 @@
     ].filter(function (p) { return p.data; });
     var tabs = $('tabs'); tabs.textContent = '';
     var yearPick = null;
+    var sparkReady = renderSpark(b.recent_daily);
     function show(p) {
       tabs.querySelectorAll('button[data-id]').forEach(function (bt) { bt.setAttribute('aria-pressed', String(bt.dataset.id === p.id)); });
       if (yearPick) yearPick.classList.toggle('active', p.id === 'year');
+      $('lb-spark').hidden = !(p.id === 'recent' && sparkReady);
       var body = $('lb-body'); body.textContent = '';
       var rows = p.data.slice(0, 10);
       if (!rows.length) body.appendChild(el('tr', null, [el('td', { colspan: '5', class: 'how' }, ['Nobody caught in this period.'])]));
@@ -632,11 +707,11 @@
       var b = await getJSON('bandits.json');
       renderMethod(b);
       renderLeaderboard(b);
-      var ref = latestRef(b);
-      if (ref) {
-        var inc = await getJSON(ref.file);
-        var ep = (inc.episodes || []).find(function (e) { return e.id === ref.id; });
-        if (!ep) throw new Error('episode ' + ref.id + ' not found in ' + ref.file);
+      var refs = rankedRefs(b);
+      var pick = refs.length ? await pickExample(refs) : null;
+      if (refs.length && !pick) throw new Error('could not load the latest episodes from ' + refs[0].file);
+      if (pick) {
+        var ref = pick.ref, inc = pick.inc, ep = pick.ep;
         var h = renderHero(ep);
         // Day files from script versions before 3 have no whole-day profile: hide the chart.
         if (ep.profile && ep.profile.length) renderTimeline(ep, h);
