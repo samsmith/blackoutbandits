@@ -121,6 +121,13 @@
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
   .tabs button { min-height: 44px; padding: 0 18px; border-radius: 22px; border: 2px solid #3A3F4A; background: transparent; color: var(--text); font: 600 15px Inter, system-ui, sans-serif; cursor: pointer; }
   .tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #111; }
+  .yearpick { display: inline-flex; align-items: center; min-height: 44px; border: 2px solid #3A3F4A; border-radius: 22px; overflow: hidden; }
+  .yearpick button { border: 0; border-radius: 0; min-height: 40px; padding: 0 6px 0 18px; }
+  .yearpick button[aria-pressed="true"] { background: transparent; color: inherit; }
+  .yearpick select { min-height: 40px; padding: 0 14px 0 6px; border: 0; background: transparent; color: var(--text); font: 600 15px Inter, system-ui, sans-serif; cursor: pointer; }
+  .yearpick select option { color: #111; }
+  .yearpick.active { background: var(--accent); border-color: var(--accent); color: #111; }
+  .yearpick.active button, .yearpick.active select { color: #111; }
   .table-box { overflow-x: auto; background: var(--ink); border-radius: 12px; }
   table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 16px; }
   th { text-align: left; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; padding: 16px 20px; font-weight: 600; }
@@ -552,12 +559,15 @@
       years = span >= 1.5 ? 'Last ' + Math.round(span) + ' years' : 'Since ' + dt(b.coverage.from + 'T12:00:00Z', { day: 'numeric', month: 'long', year: 'numeric' });
     }
     var periods = [
-      { id: 'recent', label: 'Last ' + ((b.recent_window && b.recent_window.days) || 30) + ' days', data: b.bandits_recent || [] },
+      { id: 'recent', label: 'Last ' + ((b.recent_window && b.recent_window.days) || 90) + ' days', data: b.bandits_recent || [] },
+      { id: 'ytd', label: 'Year to date', data: b.bandits_ytd },
       { id: 'all', label: years || 'All time', data: b.bandits || [] },
-    ];
+    ].filter(function (p) { return p.data; });
     var tabs = $('tabs'); tabs.textContent = '';
+    var yearPick = null;
     function show(p) {
-      Array.prototype.forEach.call(tabs.children, function (bt) { bt.setAttribute('aria-pressed', String(bt.dataset.id === p.id)); });
+      tabs.querySelectorAll('button[data-id]').forEach(function (bt) { bt.setAttribute('aria-pressed', String(bt.dataset.id === p.id)); });
+      if (yearPick) yearPick.classList.toggle('active', p.id === 'year');
       var body = $('lb-body'); body.textContent = '';
       var rows = p.data.slice(0, 10);
       if (!rows.length) body.appendChild(el('tr', null, [el('td', { colspan: '5', class: 'how' }, ['Nobody caught in this period.'])]));
@@ -578,7 +588,28 @@
       bt.addEventListener('click', function () { show(p); });
       tabs.appendChild(bt);
     });
-    show(periods[0].data.length ? periods[0] : periods[1]);
+
+    // Calendar year: a button plus a dropdown of years (2020 onwards).
+    // Defaults to last year in January and February, otherwise this year (UK time).
+    var byYear = b.bandits_by_year || {};
+    var yearList = (b.calendar_years || Object.keys(byYear)).filter(function (y) { return y >= '2020' && byYear[y]; }).sort();
+    if (yearList.length) {
+      var ukNow = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit' }).formatToParts(new Date());
+      var nowY = +ukNow.find(function (x) { return x.type === 'year'; }).value;
+      var nowM = +ukNow.find(function (x) { return x.type === 'month'; }).value;
+      var want = String(nowM <= 2 ? nowY - 1 : nowY);
+      var defYear = yearList.filter(function (y) { return y <= want; }).pop() || yearList[0];
+      var sel = el('select', { 'aria-label': 'Calendar year' }, yearList.slice().reverse().map(function (y) { return el('option', { value: y }, [y]); }));
+      sel.value = defYear;
+      var ybtn = el('button', { type: 'button', 'data-id': 'year', 'aria-pressed': 'false' }, ['Calendar year']);
+      var showYear = function () { show({ id: 'year', data: byYear[sel.value] || [] }); };
+      ybtn.addEventListener('click', showYear);
+      sel.addEventListener('change', showYear);
+      yearPick = el('div', { class: 'yearpick' }, [ybtn, sel]);
+      tabs.appendChild(yearPick);
+    }
+
+    show(periods[0].data.length ? periods[0] : periods[periods.length - 1]);
   }
 
   function renderMethod(b) {

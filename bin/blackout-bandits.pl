@@ -52,7 +52,7 @@ my %OPT = (
     min_drop_frac  => 0.3,
     lookback_hours => 6,
     min_mwh        => 5,
-    recent_days    => 30,
+    recent_days    => 90,
 );
 GetOptions(
     \%OPT,
@@ -790,6 +790,16 @@ sub aggregate {
     my $cut    = date_add($last, -$OPT{recent_days} + 1);
     my @recent = grep { $_->{date} ge $cut } @eps;
     my @recent_near = grep { $_->{date} ge $cut } @near;
+
+    # Year to date, and one leaderboard per calendar year from 2020.
+    my $year     = substr($last, 0, 4);
+    my $ytd_from = "$year-01-01";
+    my @ytd      = grep { $_->{date} ge $ytd_from } @eps;
+    my (%by_year, @years);
+    for my $y (max(2020, substr($days->[0], 0, 4)) .. $year) {
+        push @years, "$y";
+        $by_year{$y} = leaderboard([grep { substr($_->{date}, 0, 4) eq $y } @eps]);
+    }
     my $now    = epoch2iso(time);
     my %common = (generated_at => $now, attribution => $ATTRIBUTION, generator => "blackout-bandits.pl $VERSION");
 
@@ -806,6 +816,10 @@ sub aggregate {
         bandits                => leaderboard(\@eps),
         recent_window          => { from => $cut, to => $last, days => $OPT{recent_days} },
         bandits_recent         => leaderboard(\@recent),
+        ytd_window             => { from => $ytd_from, to => $last },
+        bandits_ytd            => leaderboard(\@ytd),
+        calendar_years         => \@years,
+        bandits_by_year        => \%by_year,
         recent_episodes        => [map { episode_ref($_) } sort { $b->{start} cmp $a->{start} } @recent],
         near_miss_reasons      => \%NEAR_MISS_REASONS,
         recent_near_misses     => [map { near_ref($_) } sort { $b->{start} cmp $a->{start} } @recent_near],
@@ -925,7 +939,7 @@ high Balancing Mechanism prices to supply it
    --min-drop-frac F   ...and as a fraction of the running level (default 0.3)
    --lookback-hours H  window for "running level" (default 6)
    --min-mwh MWh       smallest episode reported (default 5)
-   --recent-days N     window for the "recent" leaderboard (default 30)
+   --recent-days N     window for the "recent" leaderboard (default 90)
    --reanalyse         ignore cached per-day results
 
    --verbose, --quiet, --help, --man
@@ -990,6 +1004,10 @@ F<OUT/bandits.json>
                     top_episodes[] (episode refs) }
   recent_window   { from, to, days }
   bandits_recent[] same shape, last --recent-days only
+  ytd_window      { from (1 January of the last day's year), to }
+  bandits_ytd[]   same shape, year to date
+  calendar_years[] years with a leaderboard, "2020" onwards, oldest first
+  bandits_by_year { "2020": [...], ... } same shape, one per calendar year
   recent_episodes[] episode refs, newest first
   near_miss_reasons { reason_code => plain-English explanation }
   recent_near_misses[] near-miss refs, newest first
