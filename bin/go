@@ -1,6 +1,7 @@
 #!/bin/sh
 
 cd ~/work/blackoutbandits
+
 ./bin/blackout-bandits.pl
 
 cp -R out/* /data/vhost/blackoutbandits/docs/
