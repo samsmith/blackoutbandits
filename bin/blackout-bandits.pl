@@ -790,6 +790,7 @@ sub aggregate {
     my $cut    = date_add($last, -$OPT{recent_days} + 1);
     my @recent = grep { $_->{date} ge $cut } @eps;
     my @recent_near = grep { $_->{date} ge $cut } @near;
+    my %daily_by    = map { $_->{date} => $_ } @daily;
 
     # Year to date, and one leaderboard per calendar year from 2020.
     my $year     = substr($last, 0, 4);
@@ -816,6 +817,8 @@ sub aggregate {
         bandits                => leaderboard(\@eps),
         recent_window          => { from => $cut, to => $last, days => $OPT{recent_days} },
         bandits_recent         => leaderboard(\@recent),
+        recent_daily           => [map { my $x = $daily_by{$_}; { date => $_, excess_gbp => $x ? $x->{excess_gbp} : undef,
+                                         episodes => $x ? $x->{episodes} : undef } } date_range($cut, $last)],
         ytd_window             => { from => $ytd_from, to => $last },
         bandits_ytd            => leaderboard(\@ytd),
         calendar_years         => \@years,
@@ -1004,6 +1007,8 @@ F<OUT/bandits.json>
                     top_episodes[] (episode refs) }
   recent_window   { from, to, days }
   bandits_recent[] same shape, last --recent-days only
+  recent_daily[]  one per day of the recent window, oldest first:
+                  { date, excess_gbp, episodes } (null if the day is missing)
   ytd_window      { from (1 January of the last day's year), to }
   bandits_ytd[]   same shape, year to date
   calendar_years[] years with a leaderboard, "2020" onwards, oldest first
