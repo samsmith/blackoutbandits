@@ -21,7 +21,7 @@ use List::Util qw(max min sum0);
 use Encode ();
 
 our $VERSION        = '1.0.0';
-my  $ANALYSIS_VERSION = 4;    # bump when detection logic changes; forces re-analysis
+my  $ANALYSIS_VERSION = 5;    # bump when detection logic changes; forces re-analysis
 my  $ATTRIBUTION    = 'Contains BMRS data (c) Elexon Limited copyright and database right';
 
 # ---------------------------------------------------------------- JSON backend
@@ -604,6 +604,9 @@ sub analyse_day {
             my @mids = grep { defined } map { $_->{market_price} } @p;
             my $offer = sum0(map { $_->{offer_mwh} } @p);
             my $info  = $units->{$u} || {};
+            # Earliest acceptance time, or undef. (A list slice of an empty list is an
+            # empty list, which inside the hash below would shift every later field.)
+            my ($first_acc) = sort { $a cmp $b } grep { defined } map { $acc{$_} ? $acc{$_}{time} : undef } @accs;
             # Whole-day profiles for charts: this unit, and the sister unit that withdrew most.
             my @prof = map {
                 my ($i, $s) = ($_, $slots[$_]);
@@ -641,7 +644,7 @@ sub analyse_day {
                 paid_gbp           => r0(sum0(map { $_->{paid_gbp} } @p)),
                 excess_gbp         => r0(sum0(map { $_->{excess_gbp} } @p)),
                 constraint_flagged => (grep { $acc{$_} && $acc{$_}{so} } @accs) ? \1 : \0,
-                first_accepted_at  => (sort { $a cmp $b } grep { defined } map { $acc{$_} ? $acc{$_}{time} : undef } @accs)[0],
+                first_accepted_at  => $first_acc,
                 acceptances        => \@accs,
                 withdrawn_siblings => [sort { $b->{withdrawn_mw} <=> $a->{withdrawn_mw} } values %sib],
                 periods            => \@p,
