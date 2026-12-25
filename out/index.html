@@ -577,9 +577,12 @@
 
     var who = h.portfolio ? ep.lead_party : ep.name;
     setText('tl-title', 'What ' + who + ' did on ' + weekday(ep.start));
-    var offWho = h.portfolio ? h.sibName + ' stops' : 'Stops itself';
+    var offWho = h.portfolio ? h.sibName + ' stops' : 'Stops';
     var mw = h.portfolio ? h.sibW : h.avail;
-    fill('tl-note-off', [el('span', { class: 'hl' }, [h.off ? hm(h.off) : 'Earlier']), ' · ' + offWho + ', though ' + num(mw) + ' MW is still available']);
+    // Market price in the half hour it stopped, to set against what the grid then pays.
+    var offSlot = h.off ? prof.find(function (p) { return p.start === h.off; }) : null;
+    var offPrice = offSlot && offSlot.market_price != null ? ' at ' + price(offSlot.market_price) + '/MWh market price' : '';
+    fill('tl-note-off', [el('span', { class: 'hl' }, [h.off ? hm(h.off) : 'Earlier']), ' · ' + offWho + offPrice + ', with ' + num(mw) + ' MW to spare']);
     fill('tl-note-paid', [el('span', { class: 'accent' }, [hm(ep.start)]), ' · Grid pays ' + price(ep.max_offer_price) + '/MWh' + (h.portfolio ? ' to ' + ep.name : ' to restart it')]);
     var runNote = [];
     if (h.portfolio) runNote.push('both units');
