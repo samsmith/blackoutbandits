@@ -530,6 +530,12 @@
       return { run: run, paid: paid };
     });
     var max = rows.reduce(function (m, r) { return Math.max(m, r.run + r.paid); }, 1);
+    // Market prices during the planned half hours outside the paid period.
+    var runPrices = prof.filter(function (p, i) { return !p.flagged && p.market_price != null && rows[i].run >= max * 0.02; })
+                        .map(function (p) { return Math.round(p.market_price); });
+    var lo = runPrices.length ? Math.min.apply(null, runPrices) : null;
+    var hi = runPrices.length ? Math.max.apply(null, runPrices) : null;
+    var runRange = lo == null ? null : (lo === hi ? price(lo) : price(lo) + '–' + price(hi)) + '/MWh';
     var bars = $('bars'); bars.textContent = '';
     rows.forEach(function (r) {
       var b = el('div', { class: 'bar' });
@@ -545,11 +551,15 @@
     var mw = h.portfolio ? h.sibW : h.avail;
     fill('tl-note-off', [el('span', { class: 'hl' }, [h.off ? hm(h.off) : 'Earlier']), ' · ' + offWho + ', though ' + num(mw) + ' MW is still available']);
     fill('tl-note-paid', [el('span', { class: 'accent' }, [hm(ep.start)]), ' · Grid pays ' + price(ep.max_offer_price) + '/MWh' + (h.portfolio ? ' to ' + ep.name : ' to restart it')]);
-    setText('lg-run', h.portfolio ? 'Planned to run (both units)' : 'Planned to run');
+    var runNote = [];
+    if (h.portfolio) runNote.push('both units');
+    if (runRange) runNote.push('market price ' + runRange);
+    setText('lg-run', 'Planned to run' + (runNote.length ? ' (' + runNote.join(', ') + ')' : ''));
     setText('lg-paid', 'Paid up to ' + price(ep.max_offer_price) + '/MWh');
     $('chart').setAttribute('aria-label', 'Chart of ' + who + ' on ' + longDate(ep.start) + ': planned output fell ' +
       (h.off ? 'at ' + hm(h.off) : 'earlier') + ', then from ' + hm(ep.start) + ' to ' + hm(ep.end) + ' the grid paid up to ' +
-      price(ep.max_offer_price) + ' per MWh for ' + num(ep.attributable_mwh) + ' MWh.');
+      price(ep.max_offer_price) + ' per MWh for ' + num(ep.attributable_mwh) + ' MWh' +
+      (runRange ? ', against market prices of ' + runRange.replace('/MWh', ' per MWh') + ' while it was planned to run' : '') + '.');
   }
 
   function renderFacts(ep, h) {

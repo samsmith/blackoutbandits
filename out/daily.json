@@ -33124,8 +33124,34 @@
          "near_miss_paid_gbp" : 1772429,
          "near_misses" : 7,
          "paid_gbp" : 0
+      },
+      {
+         "attributable_mwh" : 0.0,
+         "avg_market_price" : 116.03,
+         "date" : "2026-12-23",
+         "episodes" : 0,
+         "excess_gbp" : 0,
+         "file" : "incidents/2026/2026-12-23.json",
+         "high_price_offer_gbp" : 0,
+         "high_price_offer_mwh" : 0.0,
+         "near_miss_paid_gbp" : 473244,
+         "near_misses" : 1,
+         "paid_gbp" : 0
+      },
+      {
+         "attributable_mwh" : 107.5,
+         "avg_market_price" : 69.87,
+         "date" : "2026-12-24",
+         "episodes" : 1,
+         "excess_gbp" : 29822,
+         "file" : "incidents/2026/2026-12-24.json",
+         "high_price_offer_gbp" : 394833,
+         "high_price_offer_mwh" : 1397.5,
+         "near_miss_paid_gbp" : 364464,
+         "near_misses" : 1,
+         "paid_gbp" : 30372
       }
    ],
-   "generated_at" : "2026-12-23T11:22:43Z",
+   "generated_at" : "2026-12-25T07:40:16Z",
    "generator" : "blackout-bandits.pl 1.0.0"
 }

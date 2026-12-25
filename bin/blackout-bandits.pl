@@ -20,7 +20,7 @@ use Digest::MD5 qw(md5_hex);
 use List::Util qw(max min sum0);
 
 our $VERSION        = '1.0.0';
-my  $ANALYSIS_VERSION = 3;    # bump when detection logic changes; forces re-analysis
+my  $ANALYSIS_VERSION = 4;    # bump when detection logic changes; forces re-analysis
 my  $ATTRIBUTION    = 'Contains BMRS data (c) Elexon Limited copyright and database right';
 
 # ---------------------------------------------------------------- JSON backend
@@ -581,7 +581,7 @@ sub analyse_day {
                 my ($i, $s) = ($_, $slots[$_]);
                 { sp => $i + 1, start => epoch2iso($s), scheduled_mw => r0($level->('pn', $u, $s)),
                   available_mw => r0($level->('mel', $u, $s)), offer_mwh => r2($vol{$u}{ $i + 1 } // 0),
-                  flagged => $flag{$u}{ $i + 1 } ? \1 : \0 }
+                  market_price => r2($mid{ $i + 1 }), flagged => $flag{$u}{ $i + 1 } ? \1 : \0 }
             } 0 .. $#slots;
             my ($top) = sort { $b->{withdrawn_mw} <=> $a->{withdrawn_mw} || $a->{bm_unit} cmp $b->{bm_unit} } values %sib;
             my $sibprof = $top ? {
@@ -1037,7 +1037,7 @@ C<withdrawn_siblings[]> and C<periods[]> (one row per half hour:
 C<sp, start, scheduled_mw, running_mw, available_mw, withdrawn_mw, offer_mwh,
 offer_price, market_price, self_mwh, portfolio_mwh, paid_gbp, excess_gbp,
 acceptances, siblings>), C<profile[]> (every half hour of the day for this
-unit: C<sp, start, scheduled_mw, available_mw, offer_mwh, flagged>) and
+unit: C<sp, start, scheduled_mw, available_mw, offer_mwh, market_price, flagged>) and
 C<sibling_profile> (null, or C<{bm_unit, name, periods[]}> with
 C<sp, scheduled_mw, available_mw> for the sister unit that withdrew most).
 

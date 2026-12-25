@@ -1009,17 +1009,6 @@
             },
             {
                "attributable_mwh" : 6.46,
-               "bm_unit" : "E_DIDC2G",
-               "episode_count" : 1,
-               "excess_gbp" : 4380,
-               "fuel" : "OCGT",
-               "max_offer_price" : 748.27,
-               "name" : "Didcot OCGT Unit 2",
-               "ngc_bm_unit" : "DIDC02G",
-               "paid_gbp" : 4833
-            },
-            {
-               "attributable_mwh" : 6.46,
                "bm_unit" : "E_DIDC4G",
                "episode_count" : 1,
                "excess_gbp" : 4380,
@@ -1031,17 +1020,6 @@
             },
             {
                "attributable_mwh" : 6.46,
-               "bm_unit" : "E_DIDC1G",
-               "episode_count" : 1,
-               "excess_gbp" : 4380,
-               "fuel" : "OCGT",
-               "max_offer_price" : 748.27,
-               "name" : "Didcot OCGT Unit 1",
-               "ngc_bm_unit" : "DIDC01G",
-               "paid_gbp" : 4833
-            },
-            {
-               "attributable_mwh" : 6.46,
                "bm_unit" : "E_DIDC3G",
                "episode_count" : 1,
                "excess_gbp" : 4380,
@@ -1049,6 +1027,28 @@
                "max_offer_price" : 748.27,
                "name" : "Didcot OCGT Unit 3",
                "ngc_bm_unit" : "DIDC03G",
+               "paid_gbp" : 4833
+            },
+            {
+               "attributable_mwh" : 6.46,
+               "bm_unit" : "E_DIDC2G",
+               "episode_count" : 1,
+               "excess_gbp" : 4380,
+               "fuel" : "OCGT",
+               "max_offer_price" : 748.27,
+               "name" : "Didcot OCGT Unit 2",
+               "ngc_bm_unit" : "DIDC02G",
+               "paid_gbp" : 4833
+            },
+            {
+               "attributable_mwh" : 6.46,
+               "bm_unit" : "E_DIDC1G",
+               "episode_count" : 1,
+               "excess_gbp" : 4380,
+               "fuel" : "OCGT",
+               "max_offer_price" : 748.27,
+               "name" : "Didcot OCGT Unit 1",
+               "ngc_bm_unit" : "DIDC01G",
                "paid_gbp" : 4833
             }
          ]
@@ -1172,17 +1172,17 @@
          ]
       },
       {
-         "attributable_mwh" : 34396.13,
-         "day_count" : 45,
-         "episode_count" : 71,
-         "excess_gbp" : 10805283,
+         "attributable_mwh" : 34503.63,
+         "day_count" : 46,
+         "episode_count" : 72,
+         "excess_gbp" : 10835105,
          "first_seen" : "2021-01-24",
-         "last_seen" : "2026-10-27",
+         "last_seen" : "2026-12-24",
          "lead_party" : "Drax Power Ltd",
-         "paid_gbp" : 12740698,
+         "paid_gbp" : 12771070,
          "portfolio_mwh" : 6172.12,
          "rank" : 7,
-         "self_mwh" : 28224.01,
+         "self_mwh" : 28331.51,
          "top_episodes" : [
             {
                "attributable_mwh" : 1655.21,
@@ -1332,15 +1332,15 @@
                "paid_gbp" : 220244
             },
             {
-               "attributable_mwh" : 280.35,
+               "attributable_mwh" : 387.85,
                "bm_unit" : "T_DRAXX-1",
-               "episode_count" : 5,
-               "excess_gbp" : 57055,
+               "episode_count" : 6,
+               "excess_gbp" : 86877,
                "fuel" : "BIOMASS",
                "max_offer_price" : 460.8,
                "name" : "T_DRAXX-1",
                "ngc_bm_unit" : "DRAXX-1",
-               "paid_gbp" : 82490
+               "paid_gbp" : 112862
             }
          ]
       },
@@ -5845,17 +5845,6 @@
                },
                {
                   "attributable_mwh" : 49.58,
-                  "bm_unit" : "E_COWE1",
-                  "episode_count" : 1,
-                  "excess_gbp" : 70736,
-                  "fuel" : "OCGT",
-                  "max_offer_price" : 1489.99,
-                  "name" : "Cowes Main Unit 1",
-                  "ngc_bm_unit" : "COWE1",
-                  "paid_gbp" : 73878
-               },
-               {
-                  "attributable_mwh" : 49.58,
                   "bm_unit" : "E_COWE2",
                   "episode_count" : 1,
                   "excess_gbp" : 70736,
@@ -5863,6 +5852,17 @@
                   "max_offer_price" : 1489.99,
                   "name" : "Cowes Main Unit 2",
                   "ngc_bm_unit" : "COWE2",
+                  "paid_gbp" : 73878
+               },
+               {
+                  "attributable_mwh" : 49.58,
+                  "bm_unit" : "E_COWE1",
+                  "episode_count" : 1,
+                  "excess_gbp" : 70736,
+                  "fuel" : "OCGT",
+                  "max_offer_price" : 1489.99,
+                  "name" : "Cowes Main Unit 1",
+                  "ngc_bm_unit" : "COWE1",
                   "paid_gbp" : 73878
                },
                {
@@ -9201,17 +9201,6 @@
                },
                {
                   "attributable_mwh" : 6.46,
-                  "bm_unit" : "E_DIDC3G",
-                  "episode_count" : 1,
-                  "excess_gbp" : 4380,
-                  "fuel" : "OCGT",
-                  "max_offer_price" : 748.27,
-                  "name" : "Didcot OCGT Unit 3",
-                  "ngc_bm_unit" : "DIDC03G",
-                  "paid_gbp" : 4833
-               },
-               {
-                  "attributable_mwh" : 6.46,
                   "bm_unit" : "E_DIDC2G",
                   "episode_count" : 1,
                   "excess_gbp" : 4380,
@@ -9230,6 +9219,17 @@
                   "max_offer_price" : 748.27,
                   "name" : "Didcot OCGT Unit 1",
                   "ngc_bm_unit" : "DIDC01G",
+                  "paid_gbp" : 4833
+               },
+               {
+                  "attributable_mwh" : 6.46,
+                  "bm_unit" : "E_DIDC3G",
+                  "episode_count" : 1,
+                  "excess_gbp" : 4380,
+                  "fuel" : "OCGT",
+                  "max_offer_price" : 748.27,
+                  "name" : "Didcot OCGT Unit 3",
+                  "ngc_bm_unit" : "DIDC03G",
                   "paid_gbp" : 4833
                }
             ]
@@ -10161,17 +10161,17 @@
             ]
          },
          {
-            "attributable_mwh" : 8692.47,
-            "day_count" : 7,
-            "episode_count" : 14,
-            "excess_gbp" : 1877019,
+            "attributable_mwh" : 8799.97,
+            "day_count" : 8,
+            "episode_count" : 15,
+            "excess_gbp" : 1906841,
             "first_seen" : "2026-03-16",
-            "last_seen" : "2026-10-27",
+            "last_seen" : "2026-12-24",
             "lead_party" : "Drax Power Ltd",
-            "paid_gbp" : 2289410,
+            "paid_gbp" : 2319782,
             "portfolio_mwh" : 462.43,
             "rank" : 7,
-            "self_mwh" : 8230.04,
+            "self_mwh" : 8337.54,
             "top_episodes" : [
                {
                   "attributable_mwh" : 1827.45,
@@ -10297,6 +10297,17 @@
                   "name" : "T_DRAXX-4",
                   "ngc_bm_unit" : "DRAXX-4",
                   "paid_gbp" : 580302
+               },
+               {
+                  "attributable_mwh" : 107.5,
+                  "bm_unit" : "T_DRAXX-1",
+                  "episode_count" : 1,
+                  "excess_gbp" : 29822,
+                  "fuel" : "BIOMASS",
+                  "max_offer_price" : 282.53,
+                  "name" : "T_DRAXX-1",
+                  "ngc_bm_unit" : "DRAXX-1",
+                  "paid_gbp" : 30372
                }
             ]
          },
@@ -11795,17 +11806,17 @@
          ]
       },
       {
-         "attributable_mwh" : 5632.68,
-         "day_count" : 4,
-         "episode_count" : 9,
-         "excess_gbp" : 1209036,
+         "attributable_mwh" : 5740.18,
+         "day_count" : 5,
+         "episode_count" : 10,
+         "excess_gbp" : 1238858,
          "first_seen" : "2026-09-29",
-         "last_seen" : "2026-10-27",
+         "last_seen" : "2026-12-24",
          "lead_party" : "Drax Power Ltd",
-         "paid_gbp" : 1457351,
+         "paid_gbp" : 1487723,
          "portfolio_mwh" : 162.43,
          "rank" : 10,
-         "self_mwh" : 5470.25,
+         "self_mwh" : 5577.75,
          "top_episodes" : [
             {
                "attributable_mwh" : 1827.45,
@@ -11931,6 +11942,17 @@
                "name" : "T_DRAXX-4",
                "ngc_bm_unit" : "DRAXX-4",
                "paid_gbp" : 67683
+            },
+            {
+               "attributable_mwh" : 107.5,
+               "bm_unit" : "T_DRAXX-1",
+               "episode_count" : 1,
+               "excess_gbp" : 29822,
+               "fuel" : "BIOMASS",
+               "max_offer_price" : 282.53,
+               "name" : "T_DRAXX-1",
+               "ngc_bm_unit" : "DRAXX-1",
+               "paid_gbp" : 30372
             }
          ]
       },
@@ -13216,17 +13238,17 @@
          ]
       },
       {
-         "attributable_mwh" : 8692.47,
-         "day_count" : 7,
-         "episode_count" : 14,
-         "excess_gbp" : 1877019,
+         "attributable_mwh" : 8799.97,
+         "day_count" : 8,
+         "episode_count" : 15,
+         "excess_gbp" : 1906841,
          "first_seen" : "2026-03-16",
-         "last_seen" : "2026-10-27",
+         "last_seen" : "2026-12-24",
          "lead_party" : "Drax Power Ltd",
-         "paid_gbp" : 2289410,
+         "paid_gbp" : 2319782,
          "portfolio_mwh" : 462.43,
          "rank" : 7,
-         "self_mwh" : 8230.04,
+         "self_mwh" : 8337.54,
          "top_episodes" : [
             {
                "attributable_mwh" : 1827.45,
@@ -13352,6 +13374,17 @@
                "name" : "T_DRAXX-4",
                "ngc_bm_unit" : "DRAXX-4",
                "paid_gbp" : 580302
+            },
+            {
+               "attributable_mwh" : 107.5,
+               "bm_unit" : "T_DRAXX-1",
+               "episode_count" : 1,
+               "excess_gbp" : 29822,
+               "fuel" : "BIOMASS",
+               "max_offer_price" : 282.53,
+               "name" : "T_DRAXX-1",
+               "ngc_bm_unit" : "DRAXX-1",
+               "paid_gbp" : 30372
             }
          ]
       },
@@ -13904,12 +13937,12 @@
       "2026"
    ],
    "coverage" : {
-      "days_analysed" : 2548,
+      "days_analysed" : 2550,
       "days_missing" : [],
       "from" : "2020-01-01",
-      "to" : "2026-12-22"
+      "to" : "2026-12-24"
    },
-   "generated_at" : "2026-12-23T11:22:43Z",
+   "generated_at" : "2026-12-25T07:40:16Z",
    "generator" : "blackout-bandits.pl 1.0.0",
    "method" : {
       "description" : "For each half hour, finds offers accepted by NESO in the Balancing Mechanism on fossil/thermal units at or above GBP 250/MWh and at least 2.5x the market index price. It then checks whether the same unit (self) or another unit with the same lead party (portfolio) had cut its own Physical Notification by at least 50 MW and 0.3 of its running level over the previous 6 hours while still declaring that capacity available (Maximum Export Limit). Only the offer volume that refills such withdrawn capacity counts. excess_gbp = that volume x (offer price - market price). This flags a pattern in public data; it does not establish why a unit was scheduled down.",
@@ -13931,16 +13964,6 @@
       "too_small" : "Matched withdrawn capacity, but the episode was below the minimum size."
    },
    "recent_daily" : [
-      {
-         "date" : "2026-09-24",
-         "episodes" : 0,
-         "excess_gbp" : 0
-      },
-      {
-         "date" : "2026-09-25",
-         "episodes" : 0,
-         "excess_gbp" : 0
-      },
       {
          "date" : "2026-09-26",
          "episodes" : 0,
@@ -14380,9 +14403,37 @@
          "date" : "2026-12-22",
          "episodes" : 0,
          "excess_gbp" : 0
+      },
+      {
+         "date" : "2026-12-23",
+         "episodes" : 0,
+         "excess_gbp" : 0
+      },
+      {
+         "date" : "2026-12-24",
+         "episodes" : 1,
+         "excess_gbp" : 29822
       }
    ],
    "recent_episodes" : [
+      {
+         "attributable_mwh" : 107.5,
+         "avg_market_price" : 5.11,
+         "avg_offer_price" : 282.53,
+         "bm_unit" : "T_DRAXX-1",
+         "constraint_flagged" : true,
+         "date" : "2026-12-24",
+         "end" : "2026-12-24T02:00:00Z",
+         "excess_gbp" : 29822,
+         "file" : "incidents/2026/2026-12-24.json",
+         "id" : "2026-12-24:T_DRAXX-1:4",
+         "lead_party" : "Drax Power Ltd",
+         "max_offer_price" : 282.53,
+         "name" : "T_DRAXX-1",
+         "paid_gbp" : 30372,
+         "start" : "2026-12-24T01:30:00Z",
+         "type" : "self"
+      },
       {
          "attributable_mwh" : 805.0,
          "avg_market_price" : 109.86,
@@ -16833,6 +16884,40 @@
       }
    ],
    "recent_near_misses" : [
+      {
+         "avg_market_price" : 11.96,
+         "avg_offer_price" : 282.53,
+         "bm_unit" : "T_DRAXX-1",
+         "date" : "2026-12-24",
+         "end" : "2026-12-24T08:00:00Z",
+         "file" : "incidents/2026/2026-12-24.json",
+         "id" : "2026-12-24:T_DRAXX-1:5",
+         "lead_party" : "Drax Power Ltd",
+         "max_offer_price" : 282.53,
+         "name" : "T_DRAXX-1",
+         "offer_mwh" : 1290.0,
+         "paid_gbp" : 364464,
+         "premium_gbp" : 348239,
+         "reason" : "not_running_before",
+         "start" : "2026-12-24T02:00:00Z"
+      },
+      {
+         "avg_market_price" : 138.24,
+         "avg_offer_price" : 282.18,
+         "bm_unit" : "T_PEMB-21",
+         "date" : "2026-12-23",
+         "end" : "2026-12-23T07:30:00Z",
+         "file" : "incidents/2026/2026-12-23.json",
+         "id" : "2026-12-23:T_PEMB-21:1",
+         "lead_party" : "RWE Generation UK plc",
+         "max_offer_price" : 282.18,
+         "name" : "Pembroke Unit 21",
+         "offer_mwh" : 1677.08,
+         "paid_gbp" : 473244,
+         "premium_gbp" : 241793,
+         "reason" : "price_near_market",
+         "start" : "2026-12-23T00:00:00Z"
+      },
       {
          "avg_market_price" : 139.06,
          "avg_offer_price" : 282.18,
@@ -36807,412 +36892,21 @@
          "premium_gbp" : 112319,
          "reason" : "price_near_market",
          "start" : "2026-09-26T00:00:00Z"
-      },
-      {
-         "avg_market_price" : 153.75,
-         "avg_offer_price" : 272.85,
-         "bm_unit" : "T_STAY-4",
-         "date" : "2026-09-25",
-         "end" : "2026-09-25T22:30:00Z",
-         "file" : "incidents/2026/2026-09-25.json",
-         "id" : "2026-09-25:T_STAY-4:47",
-         "lead_party" : "RWE Generation UK plc",
-         "max_offer_price" : 272.85,
-         "name" : "Staythorpe Unit 4",
-         "offer_mwh" : 43.23,
-         "paid_gbp" : 11794,
-         "premium_gbp" : 5148,
-         "reason" : "price_near_market",
-         "start" : "2026-09-25T22:00:00Z"
-      },
-      {
-         "avg_market_price" : 176.76,
-         "avg_offer_price" : 278.92,
-         "bm_unit" : "T_KEAD-1",
-         "date" : "2026-09-25",
-         "end" : "2026-09-25T21:30:00Z",
-         "file" : "incidents/2026/2026-09-25.json",
-         "id" : "2026-09-25:T_KEAD-1:34",
-         "lead_party" : "Keadby Generation Limited",
-         "max_offer_price" : 278.92,
-         "name" : "KGL CCGT 1",
-         "offer_mwh" : 931.69,
-         "paid_gbp" : 259865,
-         "premium_gbp" : 95634,
-         "reason" : "price_near_market",
-         "start" : "2026-09-25T15:30:00Z"
-      },
-      {
-         "avg_market_price" : 170.8,
-         "avg_offer_price" : 255.5,
-         "bm_unit" : "T_SEAB-1",
-         "date" : "2026-09-25",
-         "end" : "2026-09-25T22:00:00Z",
-         "file" : "incidents/2026/2026-09-25.json",
-         "id" : "2026-09-25:T_SEAB-1:32",
-         "lead_party" : "Seabank Power Limited",
-         "max_offer_price" : 291.69,
-         "name" : "Seabank Power Module",
-         "offer_mwh" : 3178.72,
-         "paid_gbp" : 812153,
-         "premium_gbp" : 256057,
-         "reason" : "price_near_market",
-         "start" : "2026-09-25T14:30:00Z"
-      },
-      {
-         "avg_market_price" : 170.8,
-         "avg_offer_price" : 255.04,
-         "bm_unit" : "T_SVRP-10",
-         "date" : "2026-09-25",
-         "end" : "2026-09-25T22:00:00Z",
-         "file" : "incidents/2026/2026-09-25.json",
-         "id" : "2026-09-25:T_SVRP-10:32",
-         "lead_party" : "Severn Power Limited",
-         "max_offer_price" : 255.04,
-         "name" : "Dong Energy Severn Power Ut 10",
-         "offer_mwh" : 1488.05,
-         "paid_gbp" : 379513,
-         "premium_gbp" : 120584,
-         "reason" : "price_near_market",
-         "start" : "2026-09-25T14:30:00Z"
-      },
-      {
-         "avg_market_price" : 168.12,
-         "avg_offer_price" : 254.74,
-         "bm_unit" : "T_SVRP-20",
-         "date" : "2026-09-25",
-         "end" : "2026-09-25T22:00:00Z",
-         "file" : "incidents/2026/2026-09-25.json",
-         "id" : "2026-09-25:T_SVRP-20:31",
-         "lead_party" : "Severn Power Limited",
-         "max_offer_price" : 254.74,
-         "name" : "Dong Energy Severn Power Ut 20",
-         "offer_mwh" : 1596.91,
-         "paid_gbp" : 406793,
-         "premium_gbp" : 132490,
-         "reason" : "price_near_market",
-         "start" : "2026-09-25T14:00:00Z"
-      },
-      {
-         "avg_market_price" : 149.99,
-         "avg_offer_price" : 259.25,
-         "bm_unit" : "T_LAGA-1",
-         "date" : "2026-09-25",
-         "end" : "2026-09-25T06:00:00Z",
-         "file" : "incidents/2026/2026-09-25.json",
-         "id" : "2026-09-25:T_LAGA-1:1",
-         "lead_party" : "EP UK INVESTMENTS LIMITED",
-         "max_offer_price" : 259.25,
-         "name" : "Langage Power Station",
-         "offer_mwh" : 1375.0,
-         "paid_gbp" : 356469,
-         "premium_gbp" : 150737,
-         "reason" : "price_near_market",
-         "start" : "2026-09-24T23:00:00Z"
-      },
-      {
-         "avg_market_price" : 162.54,
-         "avg_offer_price" : 256.1,
-         "bm_unit" : "T_MRWD-1",
-         "date" : "2026-09-24",
-         "end" : "2026-09-24T21:30:00Z",
-         "file" : "incidents/2026/2026-09-24.json",
-         "id" : "2026-09-24:T_MRWD-1:45",
-         "lead_party" : "Marchwood Power Limited",
-         "max_offer_price" : 256.1,
-         "name" : "Marchwood Power Ltd",
-         "offer_mwh" : 48.23,
-         "paid_gbp" : 12353,
-         "premium_gbp" : 4513,
-         "reason" : "price_near_market",
-         "start" : "2026-09-24T21:00:00Z"
-      },
-      {
-         "avg_market_price" : 203.08,
-         "avg_offer_price" : 251.42,
-         "bm_unit" : "T_HUMR-1",
-         "date" : "2026-09-24",
-         "end" : "2026-09-24T19:30:00Z",
-         "file" : "incidents/2026/2026-09-24.json",
-         "id" : "2026-09-24:T_HUMR-1:38",
-         "lead_party" : "VPI Immingham LLP",
-         "max_offer_price" : 251.42,
-         "name" : "HUMR-1",
-         "offer_mwh" : 129.92,
-         "paid_gbp" : 32666,
-         "premium_gbp" : 6149,
-         "reason" : "price_near_market",
-         "start" : "2026-09-24T17:30:00Z"
-      },
-      {
-         "avg_market_price" : 205.4,
-         "avg_offer_price" : 266.93,
-         "bm_unit" : "E_CROYD-2",
-         "date" : "2026-09-24",
-         "end" : "2026-09-24T19:30:00Z",
-         "file" : "incidents/2026/2026-09-24.json",
-         "id" : "2026-09-24:E_CROYD-2:36",
-         "lead_party" : "Whitetower Energy Limited",
-         "max_offer_price" : 266.93,
-         "name" : "Croydon PS",
-         "offer_mwh" : 118.9,
-         "paid_gbp" : 31738,
-         "premium_gbp" : 7315,
-         "reason" : "price_near_market",
-         "start" : "2026-09-24T16:30:00Z"
-      },
-      {
-         "avg_market_price" : 205.4,
-         "avg_offer_price" : 250.42,
-         "bm_unit" : "E_FDUN-1",
-         "date" : "2026-09-24",
-         "end" : "2026-09-24T19:30:00Z",
-         "file" : "incidents/2026/2026-09-24.json",
-         "id" : "2026-09-24:E_FDUN-1:36",
-         "lead_party" : "Whitetower Energy Limited",
-         "max_offer_price" : 250.42,
-         "name" : "Fort Dunlop",
-         "offer_mwh" : 118.89,
-         "paid_gbp" : 29771,
-         "premium_gbp" : 5347,
-         "reason" : "price_near_market",
-         "start" : "2026-09-24T16:30:00Z"
-      },
-      {
-         "avg_market_price" : 200.28,
-         "avg_offer_price" : 259.5,
-         "bm_unit" : "T_SEAB-1",
-         "date" : "2026-09-24",
-         "end" : "2026-09-24T20:00:00Z",
-         "file" : "incidents/2026/2026-09-24.json",
-         "id" : "2026-09-24:T_SEAB-1:34",
-         "lead_party" : "Seabank Power Limited",
-         "max_offer_price" : 259.5,
-         "name" : "Seabank Power Module",
-         "offer_mwh" : 2745.18,
-         "paid_gbp" : 712375,
-         "premium_gbp" : 159970,
-         "reason" : "price_near_market",
-         "start" : "2026-09-24T15:30:00Z"
-      },
-      {
-         "avg_market_price" : 190.43,
-         "avg_offer_price" : 296.37,
-         "bm_unit" : "T_COSO-1",
-         "date" : "2026-09-24",
-         "end" : "2026-09-24T21:30:00Z",
-         "file" : "incidents/2026/2026-09-24.json",
-         "id" : "2026-09-24:T_COSO-1:33",
-         "lead_party" : "Coryton Energy Company Ltd",
-         "max_offer_price" : 296.38,
-         "name" : "Coryton Power Station",
-         "offer_mwh" : 2355.3,
-         "paid_gbp" : 698055,
-         "premium_gbp" : 242934,
-         "reason" : "price_near_market",
-         "start" : "2026-09-24T15:00:00Z"
-      },
-      {
-         "avg_market_price" : 192.76,
-         "avg_offer_price" : 261.12,
-         "bm_unit" : "T_DIDCB5",
-         "date" : "2026-09-24",
-         "end" : "2026-09-24T21:00:00Z",
-         "file" : "incidents/2026/2026-09-24.json",
-         "id" : "2026-09-24:T_DIDCB5:33",
-         "lead_party" : "RWE Generation UK plc",
-         "max_offer_price" : 261.12,
-         "name" : "Didcot B main unit 5",
-         "offer_mwh" : 2326.53,
-         "paid_gbp" : 607517,
-         "premium_gbp" : 144837,
-         "reason" : "price_near_market",
-         "start" : "2026-09-24T15:00:00Z"
-      },
-      {
-         "avg_market_price" : 182.34,
-         "avg_offer_price" : 259.25,
-         "bm_unit" : "T_LAGA-1",
-         "date" : "2026-09-24",
-         "end" : "2026-09-24T23:00:00Z",
-         "file" : "incidents/2026/2026-09-24.json",
-         "id" : "2026-09-24:T_LAGA-1:32",
-         "lead_party" : "EP UK INVESTMENTS LIMITED",
-         "max_offer_price" : 259.25,
-         "name" : "Langage Power Station",
-         "offer_mwh" : 1565.66,
-         "paid_gbp" : 405893,
-         "premium_gbp" : 118044,
-         "reason" : "price_near_market",
-         "start" : "2026-09-24T14:30:00Z"
-      },
-      {
-         "avg_market_price" : 193.99,
-         "avg_offer_price" : 259.33,
-         "bm_unit" : "T_SVRP-10",
-         "date" : "2026-09-24",
-         "end" : "2026-09-24T20:00:00Z",
-         "file" : "incidents/2026/2026-09-24.json",
-         "id" : "2026-09-24:T_SVRP-10:32",
-         "lead_party" : "Severn Power Limited",
-         "max_offer_price" : 259.33,
-         "name" : "Dong Energy Severn Power Ut 10",
-         "offer_mwh" : 1406.94,
-         "paid_gbp" : 364868,
-         "premium_gbp" : 81065,
-         "reason" : "price_near_market",
-         "start" : "2026-09-24T14:30:00Z"
-      },
-      {
-         "avg_market_price" : 193.99,
-         "avg_offer_price" : 257.84,
-         "bm_unit" : "T_SVRP-20",
-         "date" : "2026-09-24",
-         "end" : "2026-09-24T20:00:00Z",
-         "file" : "incidents/2026/2026-09-24.json",
-         "id" : "2026-09-24:T_SVRP-20:32",
-         "lead_party" : "Severn Power Limited",
-         "max_offer_price" : 257.84,
-         "name" : "Dong Energy Severn Power Ut 20",
-         "offer_mwh" : 1384.79,
-         "paid_gbp" : 357049,
-         "premium_gbp" : 77524,
-         "reason" : "price_near_market",
-         "start" : "2026-09-24T14:30:00Z"
-      },
-      {
-         "avg_market_price" : 188.25,
-         "avg_offer_price" : 257.96,
-         "bm_unit" : "T_STAY-2",
-         "date" : "2026-09-24",
-         "end" : "2026-09-24T21:30:00Z",
-         "file" : "incidents/2026/2026-09-24.json",
-         "id" : "2026-09-24:T_STAY-2:32",
-         "lead_party" : "RWE Generation UK plc",
-         "max_offer_price" : 257.96,
-         "name" : "Staythorpe Unit 2",
-         "offer_mwh" : 1267.94,
-         "paid_gbp" : 327081,
-         "premium_gbp" : 83469,
-         "reason" : "price_near_market",
-         "start" : "2026-09-24T14:30:00Z"
-      },
-      {
-         "avg_market_price" : 186.62,
-         "avg_offer_price" : 251.51,
-         "bm_unit" : "T_SHBA-2",
-         "date" : "2026-09-24",
-         "end" : "2026-09-24T18:00:00Z",
-         "file" : "incidents/2026/2026-09-24.json",
-         "id" : "2026-09-24:T_SHBA-2:31",
-         "lead_party" : "EP UK INVESTMENTS LIMITED",
-         "max_offer_price" : 251.51,
-         "name" : "SOUTH HUMBER BANK P/S PHASE 2",
-         "offer_mwh" : 1164.18,
-         "paid_gbp" : 292805,
-         "premium_gbp" : 68439,
-         "reason" : "price_near_market",
-         "start" : "2026-09-24T14:00:00Z"
-      },
-      {
-         "avg_market_price" : 160.14,
-         "avg_offer_price" : 275.81,
-         "bm_unit" : "T_CNQPS-4",
-         "date" : "2026-09-24",
-         "end" : "2026-09-24T14:30:00Z",
-         "file" : "incidents/2026/2026-09-24.json",
-         "id" : "2026-09-24:T_CNQPS-4:31",
-         "lead_party" : "Uniper UK Limited",
-         "max_offer_price" : 275.81,
-         "name" : "T_CNQPS-4",
-         "offer_mwh" : 2.96,
-         "paid_gbp" : 816,
-         "premium_gbp" : 342,
-         "reason" : "price_near_market",
-         "start" : "2026-09-24T14:00:00Z"
-      },
-      {
-         "avg_market_price" : 167.86,
-         "avg_offer_price" : 282.77,
-         "bm_unit" : "T_STAY-3",
-         "date" : "2026-09-24",
-         "end" : "2026-09-24T09:30:00Z",
-         "file" : "incidents/2026/2026-09-24.json",
-         "id" : "2026-09-24:T_STAY-3:21",
-         "lead_party" : "RWE Generation UK plc",
-         "max_offer_price" : 282.77,
-         "name" : "Staythorpe Unit 3",
-         "offer_mwh" : 48.26,
-         "paid_gbp" : 13646,
-         "premium_gbp" : 5545,
-         "reason" : "price_near_market",
-         "start" : "2026-09-24T09:00:00Z"
-      },
-      {
-         "avg_market_price" : 167.86,
-         "avg_offer_price" : 272.85,
-         "bm_unit" : "T_STAY-4",
-         "date" : "2026-09-24",
-         "end" : "2026-09-24T09:30:00Z",
-         "file" : "incidents/2026/2026-09-24.json",
-         "id" : "2026-09-24:T_STAY-4:21",
-         "lead_party" : "RWE Generation UK plc",
-         "max_offer_price" : 272.85,
-         "name" : "Staythorpe Unit 4",
-         "offer_mwh" : 42.25,
-         "paid_gbp" : 11526,
-         "premium_gbp" : 4435,
-         "reason" : "price_near_market",
-         "start" : "2026-09-24T09:00:00Z"
-      },
-      {
-         "avg_market_price" : 168.31,
-         "avg_offer_price" : 250.45,
-         "bm_unit" : "T_LAGA-1",
-         "date" : "2026-09-24",
-         "end" : "2026-09-24T08:00:00Z",
-         "file" : "incidents/2026/2026-09-24.json",
-         "id" : "2026-09-24:T_LAGA-1:17",
-         "lead_party" : "EP UK INVESTMENTS LIMITED",
-         "max_offer_price" : 250.45,
-         "name" : "Langage Power Station",
-         "offer_mwh" : 66.2,
-         "paid_gbp" : 16577,
-         "premium_gbp" : 5502,
-         "reason" : "price_near_market",
-         "start" : "2026-09-24T07:00:00Z"
-      },
-      {
-         "avg_market_price" : 156.95,
-         "avg_offer_price" : 250.45,
-         "bm_unit" : "T_LAGA-1",
-         "date" : "2026-09-24",
-         "end" : "2026-09-24T06:30:00Z",
-         "file" : "incidents/2026/2026-09-24.json",
-         "id" : "2026-09-24:T_LAGA-1:3",
-         "lead_party" : "EP UK INVESTMENTS LIMITED",
-         "max_offer_price" : 250.45,
-         "name" : "Langage Power Station",
-         "offer_mwh" : 1300.0,
-         "paid_gbp" : 325585,
-         "premium_gbp" : 121548,
-         "reason" : "price_near_market",
-         "start" : "2026-09-24T00:00:00Z"
       }
    ],
    "recent_window" : {
       "days" : 90,
-      "from" : "2026-09-24",
-      "to" : "2026-12-22"
+      "from" : "2026-09-26",
+      "to" : "2026-12-24"
    },
    "totals" : {
-      "attributable_mwh" : 531885.58,
-      "episodes" : 1115,
-      "excess_gbp" : 454644114,
-      "paid_gbp" : 559444352
+      "attributable_mwh" : 531993.08,
+      "episodes" : 1116,
+      "excess_gbp" : 454673936,
+      "paid_gbp" : 559474724
    },
    "ytd_window" : {
       "from" : "2026-01-01",
-      "to" : "2026-12-22"
+      "to" : "2026-12-24"
    }
 }
