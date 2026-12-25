@@ -1,0 +1,40 @@
+# Display names for units Elexon leaves unnamed or names awkwardly.
+# Format: unit,name  (unit = Elexon ID like T_RYHPS-1, or National Grid ID like RYHPS-1)
+# Lines marked "check" are my best identification of the code; confirm before publishing.
+bm_unit,name
+T_RYHPS-1,Rye House
+T_CNQPS-1,Connah's Quay 1
+T_CNQPS-2,Connah's Quay 2
+T_CNQPS-3,Connah's Quay 3
+T_CNQPS-4,Connah's Quay 4
+T_DRAXX-2,Drax unit 2
+T_DRAXX-3,Drax unit 3
+T_DRAXX-4,Drax unit 4
+T_GRAI-6,Grain 6
+T_GRAI-7,Grain 7
+# check: Grain gas turbines
+T_GRAI1G,Grain gas turbine 1
+T_GRAI4G,Grain gas turbine 4
+# check: Killingholme
+T_KILLPG-1,Killingholme 1
+T_KILLPG-2,Killingholme 2
+# check: Cottam Development Centre
+T_CDCL-1,Cottam Development Centre
+# check: Taylor's Lane gas turbines
+E_TAYL2G,Taylor's Lane gas turbine 2
+E_TAYL3G,Taylor's Lane gas turbine 3
+E_DERBY-1,Derby
+# Tidier versions of names Elexon does have
+# check: Saltend (Elexon calls these just "Unit 1/2/3")
+T_SCCL-1,Saltend 1
+T_SCCL-2,Saltend 2
+T_SCCL-3,Saltend 3
+E_CORB-1,Corby
+T_SHBA-1,South Humber Bank 1
+T_SHBA-2,South Humber Bank 2
+T_KEAD-1,Keadby 1
+T_KEAD-2,Keadby 2
+T_EECL-1,Enfield
+T_DAMC-1,Damhead Creek
+T_CARR-1,Carrington 1
+T_CARR-2,Carrington 2

@@ -18,6 +18,7 @@ use IO::Compress::Gzip qw(gzip $GzipError);
 use IO::Uncompress::Gunzip qw(gunzip $GunzipError);
 use Digest::MD5 qw(md5_hex);
 use List::Util qw(max min sum0);
+use Encode ();
 
 our $VERSION        = '1.0.0';
 my  $ANALYSIS_VERSION = 4;    # bump when detection logic changes; forces re-analysis
@@ -59,7 +60,7 @@ GetOptions(
     'data=s', 'out=s', 'api=s', 'years=f', 'refresh=i', 'from=s', 'to=s',
     'delay=f', 'retries=i', 'timeout=i', 'batch=i', 'curl!',
     'fuels=s', 'price-floor=f', 'price-multiple=f', 'min-drop-mw=f',
-    'min-drop-frac=f', 'lookback-hours=f', 'min-mwh=f', 'recent-days=i',
+    'min-drop-frac=f', 'lookback-hours=f', 'min-mwh=f', 'recent-days=i', 'names=s',
     'fetch!', 'analyse!', 'reanalyse', 'quiet', 'verbose', 'help|h', 'man',
 ) or pod2usage(2);
 pod2usage(1) if $OPT{help};
@@ -228,6 +229,29 @@ sub rows_of {
 }
 
 # ---------------------------------------------------------------- reference data
+# Optional display names for units Elexon leaves unnamed (or names badly).
+# CSV lines "unit,name"; unit is the Elexon ID (T_RYHPS-1) or NGC ID (RYHPS-1).
+my $NAMES_DIGEST = '';
+
+sub load_names {
+    my $path = $OPT{names} // "$OPT{data}/unit-names.csv";
+    return {} unless -e $path;
+    open my $fh, '<:encoding(UTF-8)', $path or die "read $path: $!\n";
+    my (%n, $raw);
+    while (my $line = <$fh>) {
+        $raw .= $line;
+        $line =~ s/^\x{FEFF}//;
+        next if $line =~ /^\s*(?:#|$)/;
+        my ($id, $name) = $line =~ /^\s*"?([^",]+?)"?\s*,\s*"?(.*?)"?\s*$/ or next;
+        next if lc $id eq 'bm_unit' || lc $id eq 'unit';    # header row
+        $n{$id} = $name if length $name;
+    }
+    close $fh;
+    $NAMES_DIGEST = md5_hex(Encode::encode('UTF-8', $raw // ''));
+    logmsg(sprintf 'Loaded %d unit name(s) from %s', scalar keys %n, $path);
+    return \%n;
+}
+
 sub load_units {
     my $path = "$OPT{data}/reference/bmunits.json.gz";
     if ($OPT{fetch}) {
@@ -236,13 +260,16 @@ sub load_units {
         else { logmsg('WARNING: could not refresh BM unit list' . ($@ ? ": $@" : '') . '; using cached copy') }
     }
     my $rows = read_gz_json($path) or die "No BM unit reference data at $path (run with fetching enabled)\n";
+    my $names = load_names();
     my %u;
     for my $r (@$rows) {
         my $id = $r->{elexonBmUnit} // $r->{bmUnit} // next;
+        my $ngc = $r->{nationalGridBmUnit};
+        my ($elexon_name) = grep { defined && /\S/ } $r->{bmUnitName}, $ngc, $id;
         $u{$id} = {
             bm_unit  => $id,
-            ngc      => $r->{nationalGridBmUnit},
-            name     => $r->{bmUnitName} // $r->{nationalGridBmUnit} // $id,
+            ngc      => $ngc,
+            name     => $names->{$id} // (defined $ngc ? $names->{$ngc} : undef) // $elexon_name,
             fuel     => uc($r->{fuelType} // ''),
             party    => $r->{leadPartyName},
             capacity => $r->{generationCapacity},
@@ -306,7 +333,8 @@ sub params_hash {
     my %p = map { $_ => $OPT{$_} } qw(price_floor price_multiple min_drop_mw min_drop_frac lookback_hours min_mwh);
     $p{fuels}   = join ',', sort keys %FUEL;
     $p{version} = $ANALYSIS_VERSION;
-    return (md5_hex($JSON_C->encode(\%p)), \%p);
+    # Names are baked into the day files, so a changed names file re-analyses every day.
+    return (md5_hex($JSON_C->encode(\%p) . $NAMES_DIGEST), \%p);
 }
 
 sub raw_signature {
@@ -943,6 +971,7 @@ high Balancing Mechanism prices to supply it
    --lookback-hours H  window for "running level" (default 6)
    --min-mwh MWh       smallest episode reported (default 5)
    --recent-days N     window for the "recent" leaderboard (default 90)
+   --names FILE        display names for units (default DATA/unit-names.csv)
    --reanalyse         ignore cached per-day results
 
    --verbose, --quiet, --help, --man
@@ -964,6 +993,19 @@ plus F<DATA/reference/bmunits.json.gz> (unit names, fuel types, lead parties).
 A day with a marker is not fetched again unless it falls within --refresh.
 A first run is roughly 1,100 days x ~16 requests; it can be stopped and
 restarted at any point.
+
+=head1 UNIT NAMES
+
+Elexon's unit list has no name for some units, so they appear by code
+(e.g. C<T_RYHPS-1>). Put display names in F<DATA/unit-names.csv> (or the
+file given by --names), one per line:
+
+  # unit,name   (Elexon ID or National Grid ID; lines starting # are ignored)
+  T_RYHPS-1,Rye House
+  CNQPS-1,Connah's Quay 1
+
+A name here wins over Elexon's. Changing the file re-analyses all days on the
+next run (no re-download), because names are written into the day files.
 
 =head1 METHOD
 
