@@ -442,22 +442,33 @@
     return pool.filter(function (e) { return !touchesMidnight(e); }).concat(pool.filter(touchesMidnight));
   }
 
-  // The first candidate whose whole story fits in the day the chart shows: paid
-  // period clear of midnight, and the switch-off visible that day (not "earlier").
-  // Checks up to 15 candidates; falls back to the best-ranked one.
+  // Pick the example for the top of the page. A good one has its whole story in
+  // the day the chart shows: paid period clear of midnight, and the switch-off
+  // visible that day (not "earlier"). Best of all is one where the chart shows
+  // running, then at least one empty (switched-off) bar, then paid. Prefer that
+  // if one is within GAP_DAYS of the best good example; otherwise take the best
+  // good one, else the best-ranked.
+  var GAP_DAYS = 14;
   async function pickExample(refs) {
-    var files = {}, first = null;
-    for (var i = 0; i < refs.length && i < 15; i++) {
+    var files = {}, first = null, good = null;
+    for (var i = 0; i < refs.length && i < 30; i++) {
       var ref = refs[i], inc;
-      try { inc = files[ref.file] || (files[ref.file] = await getJSON(ref.file)); } catch (e) { continue; }
+      if (good && (new Date(good.ref.date) - new Date(ref.date)) / 864e5 > GAP_DAYS) break;
+      if (!(ref.file in files)) {
+        try { files[ref.file] = await getJSON(ref.file); } catch (e) { files[ref.file] = null; }
+      }
+      if (!(inc = files[ref.file])) continue;
       var ep = (inc.episodes || []).find(function (e) { return e.id === ref.id; });
       if (!ep) continue;
       var pick = { ref: ref, inc: inc, ep: ep };
       if (!first) first = pick;
-      var hasProfile = ep.profile && ep.profile.length;
-      if (!touchesMidnight(ep) && (!hasProfile || offTime(ep))) return pick;
+      if (touchesMidnight(ep)) continue;
+      if (!(ep.profile && ep.profile.length)) { if (!good) good = pick; continue; }
+      if (!offTime(ep)) continue;
+      if (hasGap(ep)) return pick;
+      if (!good) good = pick;
     }
-    return first;
+    return good || first;
   }
 
   // When did planned output fall away before the paid period?
@@ -521,7 +532,9 @@
     return { off: off, avail: avail, sibW: sibW, sibName: sibName, ratio: ratio, portfolio: portfolio };
   }
 
-  function renderTimeline(ep, h) {
+  // The chart's bars: planned MW (both units for portfolio episodes) and paid MW
+  // per half hour. A bar is drawn empty when both are under 2% of the tallest.
+  function chartRows(ep) {
     var prof = ep.profile || [];
     var sib = ep.sibling_profile;
     var rows = prof.map(function (p, i) {
@@ -530,6 +543,24 @@
       return { run: run, paid: paid };
     });
     var max = rows.reduce(function (m, r) { return Math.max(m, r.run + r.paid); }, 1);
+    rows.forEach(function (r) { r.empty = r.run + r.paid < max * 0.02; r.running = r.run >= max * 0.02; });
+    return { rows: rows, max: max };
+  }
+
+  // Does the chart show running, then at least one empty bar, then paid?
+  function hasGap(ep) {
+    var rows = chartRows(ep).rows;
+    var first = (ep.profile || []).findIndex(function (p) { return p.flagged; });
+    var ranBefore = false, gap = false;
+    for (var i = 0; i < first; i++) {
+      if (rows[i].running) { ranBefore = true; gap = false; } else if (rows[i].empty && ranBefore) gap = true;
+    }
+    return gap;
+  }
+
+  function renderTimeline(ep, h) {
+    var prof = ep.profile || [];
+    var cr = chartRows(ep), rows = cr.rows, max = cr.max;
     // Market prices during the planned half hours outside the paid period.
     var runPrices = prof.filter(function (p, i) { return !p.flagged && p.market_price != null && rows[i].run >= max * 0.02; })
                         .map(function (p) { return Math.round(p.market_price); });
